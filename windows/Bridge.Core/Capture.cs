@@ -79,10 +79,13 @@ public enum RemoteClientKind { UU, RemoteDesktop }
 
 public static class RemoteClients
 {
+    // UU 4.x (NetEase) runs its client and session windows as GameViewer.exe;
+    // UURemote.exe is kept for older builds. A user-chosen executable still wins.
+    public static readonly string[] UuExecutables = ["GameViewer.exe", "UURemote.exe"];
     // Remote Desktop (mstsc) is matched by its session window only; the
     // connection dialog of the same process is an ordinary dialog, not a target.
     public static RemoteClientKind? Classify(string executable, string windowClass, bool chosenUu) =>
-        chosenUu || executable.Equals("UURemote.exe", StringComparison.OrdinalIgnoreCase) ? RemoteClientKind.UU :
+        chosenUu || UuExecutables.Contains(executable, StringComparer.OrdinalIgnoreCase) ? RemoteClientKind.UU :
         executable.Equals("mstsc.exe", StringComparison.OrdinalIgnoreCase) && windowClass == "TscShellContainerClass" ? RemoteClientKind.RemoteDesktop : null;
     // RDP always reaches Windows and forwards hardware scan codes, so it pastes
     // Ctrl+V with scan codes; UU keeps the user's key (Win+V for a Mac remote).

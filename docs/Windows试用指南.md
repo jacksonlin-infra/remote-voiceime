@@ -1,8 +1,8 @@
-# Windows 使用指南 · 0.3.1 alpha（构建 11）
+# Windows 使用指南 · 0.3.2 alpha（构建 12）
 
 适用场景：**Windows 本地豆包语音 → Windows 上的 UU 远程或远程桌面（mstsc）→ 远端文本编辑器**。这是 Windows 原生实现，不是在 Windows 上运行 macOS 的 `.app`。实现原理见[架构说明](架构说明.md#windows)。
 
-> [下载 Windows 0.3.1](https://github.com/jacksonlin-infra/remote-voiceime/releases/tag/v0.3.1-windows)。安装在你操作键盘和麦克风的本地 Windows；远端无需安装本工具。
+> [下载 Windows 0.3.2](https://github.com/jacksonlin-infra/remote-voiceime/releases/tag/v0.3.2-windows)。安装在你操作键盘和麦克风的本地 Windows；远端无需安装本工具。
 
 ## 快速记住
 
@@ -10,16 +10,16 @@
 
 ## 安装
 
-推荐下载 `RemoteVoiceIME-0.3.1-win-x64-setup.exe` 并运行（可直接覆盖安装 0.3.0）：
+推荐下载 `RemoteVoiceIME-0.3.2-win-x64-setup.exe` 并运行（可直接覆盖安装 0.3.x）：
 
 - 只为当前用户安装到 `%LOCALAPPDATA%\Programs\Remote VoiceIME`，**不需要管理员权限**，不安装服务、不开机自启。
 - 创建开始菜单快捷方式，桌面快捷方式可选；可在系统“已安装的应用”中卸载。卸载保留 `%LOCALAPPDATA%\RemoteVoiceInput` 中的设置。
 - 安装包内置 .NET 运行时，目标为 Windows 10 / 11 x64；**没有发布者代码签名**，SmartScreen 可能提示“未知发布者”，选择“更多信息 → 仍要运行”。
 - 旧版本正在托盘运行时，安装程序会提示先从托盘退出。
 
-也可以下载免安装的 `RemoteVoiceIME-0.3.1-win-x64.zip`，解压后运行 `Remote VoiceIME.exe`。解压覆盖不会更新已运行的进程，先从托盘退出旧版。
+也可以下载免安装的 `RemoteVoiceIME-0.3.2-win-x64.zip`，解压后运行 `Remote VoiceIME.exe`。解压覆盖不会更新已运行的进程，先从托盘退出旧版。
 
-安装后在「设置 → 运行环境与诊断」底部核对 `0.3.1（构建 11）`。从 0.2.0 升级时设置自动沿用：工具快捷键、按设备记住的粘贴键、自动投送不变，原“兼容 / 快速”同步速度对应新的“兼容 / 快速”。
+安装后在「设置 → 运行环境与诊断」底部核对 `0.3.2（构建 12）`。从 0.2.0 升级时设置自动沿用：工具快捷键、按设备记住的粘贴键、自动投送不变，原“兼容 / 快速”同步速度对应新的“兼容 / 快速”。
 
 ## 准备清单
 
@@ -94,6 +94,7 @@
 ## 排查
 
 - 确认 UU 本身能把本地复制的文字粘贴到远端（Mac 远端用 Win + V）。
+- **在 UU 窗口按右 Ctrl 没有反应**，诊断日志里是 `hotkey ignored: foreground=GameViewer … capture=none`：说明工具没有把这个 UU 窗口认作远控目标（`capture=none` 只表示当前没有听写中的一轮）。UU 远程 4.x 的进程名是 `GameViewer.exe`：0.3.2 起自动识别；0.3.1 及更早版本只认旧进程名 `UURemote.exe`，请升级，或在「设置 → 远程客户端 → UU 主程序」点“选择程序…”，选 `GameViewer.exe`（默认在 `C:\Program Files\Netease\GameViewer\bin\`）。其他版本的 UU 若进程名不同，也用同样方法手动选择。
 - **Deskflow / Synergy 等剪贴板共享**会改写本机剪贴板，失败提示会写出进程名；遇到时关闭其剪贴板共享。
 - 剪贴板含图像 / 元文件等句柄格式时拒绝覆盖，请先复制一小段纯文本；备份上限 16 MB。
 - 工具与远控软件使用相同运行级别；本版不自动提权。
@@ -111,7 +112,7 @@
 ./scripts/package-windows.ps1
 ```
 
-SDK 不在 PATH 时设置 `$env:DOTNET_BIN`，NSIS 不在默认位置时设置 `$env:NSIS_BIN`。输出 `dist/RemoteVoiceIME-0.3.1-win-x64.zip`、`dist/RemoteVoiceIME-0.3.1-win-x64-setup.exe` 与 `dist/SHA256SUMS.windows-win-x64.txt`。
+SDK 不在 PATH 时设置 `$env:DOTNET_BIN`，NSIS 不在默认位置时设置 `$env:NSIS_BIN`。输出 `dist/RemoteVoiceIME-0.3.2-win-x64.zip`、`dist/RemoteVoiceIME-0.3.2-win-x64-setup.exe` 与 `dist/SHA256SUMS.windows-win-x64.txt`。
 
 ### Windows 实机自检
 

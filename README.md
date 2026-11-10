@@ -15,7 +15,7 @@ Remote VoiceIME 安装在**你正在操作键盘和麦克风的本地电脑**，
 | 本地电脑 | 当前版本与下载 | 可用的远控软件 |
 | --- | --- | --- |
 | macOS · Apple Silicon（M 系列） | [0.3.0 alpha · 构建 10](https://github.com/jacksonlin-infra/remote-voiceime/releases/tag/v0.3.0-macos) · 下载 macOS arm64 ZIP | UU 远程、微软 Windows App |
-| Windows · x64 | [0.3.1 alpha · 构建 11](https://github.com/jacksonlin-infra/remote-voiceime/releases/tag/v0.3.1-windows) · 推荐下载 `RemoteVoiceIME-0.3.1-win-x64-setup.exe`，另有免安装 ZIP | UU 远程、远程桌面连接（mstsc） |
+| Windows · x64 | [0.3.2 alpha · 构建 12](https://github.com/jacksonlin-infra/remote-voiceime/releases/tag/v0.3.2-windows) · 推荐下载 `RemoteVoiceIME-0.3.2-win-x64-setup.exe`，另有免安装 ZIP | UU 远程、远程桌面连接（mstsc） |
 
 macOS 要求 13+，当前发行包仅支持 Apple Silicon；Windows 目标为 10 / 11 x64，已内置 .NET 运行时，使用者无需安装开发工具。
 
@@ -106,7 +106,7 @@ Windows 通过 UU 连接 Mac 时通常用 **Win＋V**，连接 Windows 时通常
 | --- | --- |
 | ![macOS 通用设置](docs/assets/settings-general.png) | ![Windows 通用设置](docs/assets/windows-verification/light/settings-general.png) |
 
-[更多原生界面与截图来源](docs/assets/README.md)：远程客户端设置、准备就绪、最近文字、长文和深色界面。图片均使用示例文字，是原生界面预览，不表示真实远端已收到内容。macOS 截图对应已发布的 0.3.0；Windows 截图来自最新 0.3.1 的 Windows 原生预览。
+[更多原生界面与截图来源](docs/assets/README.md)：远程客户端设置、准备就绪、最近文字、长文和深色界面。图片均使用示例文字，是原生界面预览，不表示真实远端已收到内容。macOS 截图对应已发布的 0.3.0；Windows 截图来自 0.3.1 的 Windows 原生预览（0.3.2 界面未变）。
 
 ## 数据与使用范围
 
@@ -130,6 +130,6 @@ macOS 使用 Swift / AppKit，无第三方 Swift 包；Windows 使用 .NET 10 / 
 
 Windows 开发机执行 `./scripts/build-windows.ps1`、`./scripts/package-windows.ps1`；Mac 上可用 `./scripts/build-windows.sh` 交叉构建（完整检查需在 Windows 运行）。
 
-[文档索引](docs/README.md) · [架构说明](docs/架构说明.md) · [支持范围与已知限制](docs/支持范围与已知限制.md) · [macOS 发布说明](docs/releases/v0.3.0-macos.md) · [Windows 发布说明](docs/releases/v0.3.1-windows.md)
+[文档索引](docs/README.md) · [架构说明](docs/架构说明.md) · [支持范围与已知限制](docs/支持范围与已知限制.md) · [macOS 发布说明](docs/releases/v0.3.0-macos.md) · [Windows 发布说明](docs/releases/v0.3.2-windows.md)
 
 项目源码采用 [MIT 许可证](LICENSE)。第三方组件仍遵循各自许可证。欢迎通过 [Issues](https://github.com/jacksonlin-infra/remote-voiceime/issues) 反馈问题，提交前请阅读[贡献指南](CONTRIBUTING.md)。

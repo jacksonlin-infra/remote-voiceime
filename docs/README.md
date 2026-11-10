@@ -1,6 +1,6 @@
 # 文档索引
 
-当前发布：**macOS 0.3.0（构建 10） / Windows 0.3.1（构建 11）**，下载见[项目首页](../README.md#下载)。
+当前发布：**macOS 0.3.0（构建 10） / Windows 0.3.2（构建 12）**，下载见[项目首页](../README.md#下载)。
 
 ## 使用
 
@@ -12,7 +12,7 @@
 
 ## 版本
 
-- [Windows 0.3.1](releases/v0.3.1-windows.md) · [Windows 0.3.0](releases/v0.3.0-windows.md) · [macOS 0.3.0](releases/v0.3.0-macos.md) · [macOS 0.2.1](releases/v0.2.1-macos.md)。
+- [Windows 0.3.2](releases/v0.3.2-windows.md) · [Windows 0.3.1](releases/v0.3.1-windows.md) · [Windows 0.3.0](releases/v0.3.0-windows.md) · [macOS 0.3.0](releases/v0.3.0-macos.md) · [macOS 0.2.1](releases/v0.2.1-macos.md)。
 
 ## 开发与贡献
 

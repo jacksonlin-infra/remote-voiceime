@@ -17,7 +17,7 @@ internal sealed class RemoteClientAdapter(AppSettings settings) : IRemoteClientA
     public IReadOnlyList<string> Running()
     {
         var result = new List<string>();
-        var names = new List<string> { "UURemote" };
+        var names = RemoteClients.UuExecutables.Select(Path.GetFileNameWithoutExtension).OfType<string>().ToList();
         if (!string.IsNullOrEmpty(settings.RemoteExecutable)) names.Add(Path.GetFileNameWithoutExtension(settings.RemoteExecutable));
         if (names.Any(DoubaoProbe.ProcessRunning)) result.Add(RemoteClients.Label(RemoteClientKind.UU));
         if (Native.FindWindowEx(0, 0, "TscShellContainerClass", null) != 0) result.Add(RemoteClients.Label(RemoteClientKind.RemoteDesktop));

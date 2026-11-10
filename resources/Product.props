@@ -1,8 +1,8 @@
 <Project>
   <PropertyGroup>
     <ProductName>Remote VoiceIME</ProductName>
-    <Version>0.3.1</Version>
-    <ReleaseBuild>11</ReleaseBuild>
+    <Version>0.3.2</Version>
+    <ReleaseBuild>12</ReleaseBuild>
     <!-- Stable compatibility identity: preserve existing macOS preferences and grants. -->
     <MacBundleIdentifier>local.jackson.UURightOptionVoice</MacBundleIdentifier>
     <Product>$(ProductName)</Product>
